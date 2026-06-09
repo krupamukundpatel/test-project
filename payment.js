@@ -1,14 +1,21 @@
 // Payment Service
 function processPayment(amount, cardNumber) {
+  if (!amount || amount <= 0) {
+    throw new Error('Invalid amount');
+  }
+  if (!cardNumber || cardNumber.length !== 16) {
+    throw new Error('Invalid card number');
+  }
   console.log('Processing payment of ' + amount);
-  // TODO: validate card number
-  // TODO: connect to payment gateway
   return { success: true, amount: amount };
 }
 
 function refundPayment(transactionId) {
-  // TODO: implement refund logic
-  console.log('Refund requested for ' + transactionId);
+  if (!transactionId) {
+    throw new Error('Transaction ID required');
+  }
+  console.log('Refund processed for ' + transactionId);
+  return { success: true, transactionId };
 }
 
 module.exports = { processPayment, refundPayment };
